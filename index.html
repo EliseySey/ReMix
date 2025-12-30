@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReMiks — Тренажёр реакции</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1 class="brand">ReMiks</h1>
+            <button class="account" aria-label="Аккаунт">
+                <span class="account-initials">R</span>
+            </button>
+        </header>
+
+        <main class="app-main">
+            <section id="screen-home" class="screen screen-active" aria-labelledby="home-title">
+                <h2 id="home-title" class="visually-hidden">Главный экран</h2>
+
+                <div class="hero">
+                    <div class="hero-title">Развивай скорость реакции и мышления</div>
+                    <div class="hero-subtitle">Выбери режим и начни тренировку</div>
+                </div>
+
+                <nav class="mode-grid" aria-label="Режимы">
+                    <button class="mode-card primary" data-mode="traffic" aria-describedby="traffic-desc"><span class="mode-title">Светофор</span><span id="traffic-desc" class="mode-desc">Реакция на зелёный сигнал</span></button>
+                    <button class="mode-card primary" data-mode="attention" aria-describedby="attention-desc"><span class="mode-title">Внимательность</span><span id="attention-desc" class="mode-desc">Найди отличающийся цвет</span></button>
+                    <button class="mode-card primary" data-mode="numbers" aria-describedby="numbers-desc"><span class="mode-title">Числа</span><span id="numbers-desc" class="mode-desc">Кликай по очереди от 1 до 10</span></button>
+                    <button class="mode-card primary" data-mode="react2" aria-describedby="react2-desc"><span class="mode-title">Реакция+</span><span id="react2-desc" class="mode-desc">Кликай по зелёному</span></button>
+                </nav>
+            </section>
+
+            <section id="screen-traffic" class="screen" aria-labelledby="traffic-title" hidden>
+                <div class="screen-topbar">
+                    <button class="back" data-back>Назад</button>
+                    <h2 id="traffic-title">Светофор</h2>
+                    <div class="spacer"></div>
+                </div>
+
+                <div class="traffic-revamp">
+                    <div class="trees" aria-live="polite" aria-label="Светофоры">
+                        <div class="tree" id="tree-left">
+                            <div class="light red" data-tree="left" data-light="red"></div>
+                            <div class="light yellow" data-tree="left" data-light="yellow"></div>
+                            <div class="light yellow" data-tree="left" data-light="yellow2"></div>
+                            <div class="light yellow" data-tree="left" data-light="yellow3"></div>
+                            <div class="light green" data-tree="left" data-light="green"></div>
+                        </div>
+                        <div class="tree" id="tree-right">
+                            <div class="light red" data-tree="right" data-light="red"></div>
+                            <div class="light yellow" data-tree="right" data-light="yellow2"></div>
+                            <div class="light yellow" data-tree="right" data-light="yellow3"></div>
+                            <div class="light yellow" data-tree="right" data-light="yellow4"></div>
+                            <div class="light green" data-tree="right" data-light="green"></div>
+                        </div>
+                    </div>
+                    <div class="pedal-row">
+                        <button class="cta pedal" id="traffic-pedal">Педаль газа</button>
+                        <button class="ghost" id="traffic-start">Старт</button>
+                        <button class="ghost" id="traffic-reset" disabled>Сброс</button>
+                    </div>
+                    <div class="traffic-panel compact">
+                        <div class="status" id="traffic-status">Нажми «Старт»</div>
+                        <div class="metrics compact">
+                            <div class="metric">
+                                <div class="metric-label">Текущая</div>
+                                <div class="metric-value" id="metric-current">—</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Лучшая</div>
+                                <div class="metric-value" id="metric-best">—</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Средняя (5)</div>
+                                <div class="metric-value" id="metric-avg">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-attention" class="screen" aria-labelledby="attention-title" hidden>
+                <div class="screen-topbar">
+                    <button class="back" data-back>Назад</button>
+                    <h2 id="attention-title">Внимательность</h2>
+                    <div class="spacer"></div>
+                </div>
+                <div class="traffic-panel" style="display:grid; gap:16px;">
+                    <div class="status" id="attention-status">Найдите квадрат другого оттенка</div>
+                    <div id="attention-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;"></div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-label">Раунды</div>
+                            <div class="metric-value" id="attention-round">0</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Ошибки</div>
+                            <div class="metric-value" id="attention-mistakes">0</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Лучший раунд</div>
+                            <div class="metric-value" id="attention-best">—</div>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="cta" id="attention-start">Старт</button>
+                        <button class="ghost" id="attention-reset" disabled>Сброс</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-react2" class="screen" aria-labelledby="react2-title" hidden>
+                <div class="screen-topbar">
+                    <button class="back" data-back>Назад</button>
+                    <h2 id="react2-title">Реакция+</h2>
+                    <div class="spacer"></div>
+                </div>
+                <div class="traffic-panel" style="display:grid; gap:16px;">
+                    <div class="status" id="react2-status">Нажми «Старт», кликай только по зелёному</div>
+                    <div id="react2-areas" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
+                        <div class="lane" data-lane="1" style="height:160px; display:grid; place-items:center; background: rgba(255,255,255,.04); border-radius:12px; cursor: pointer; user-select:none;">—</div>
+                        <div class="lane" data-lane="2" style="height:160px; display:grid; place-items:center; background: rgba(255,255,255,.04); border-radius:12px; cursor: pointer; user-select:none;">—</div>
+                        <div class="lane" data-lane="3" style="height:160px; display:grid; place-items:center; background: rgba(255,255,255,.04); border-radius:12px; cursor: pointer; user-select:none;">—</div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-label">Текущая реакция</div>
+                            <div class="metric-value" id="react2-current">—</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Лучшая</div>
+                            <div class="metric-value" id="react2-best">—</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Уровень</div>
+                            <div class="metric-value" id="react2-level">0</div>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="cta" id="react2-start">Старт</button>
+                        <button class="ghost" id="react2-reset">Сброс</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-numbers" class="screen" aria-labelledby="numbers-title" hidden><div class="screen-topbar"><button class="back" data-back>Назад</button><h2 id="numbers-title">Числа</h2><div class="spacer"></div></div><div class="traffic-panel" style="display:grid; gap:16px;"><div class="status" id="numbers-status">Кликай последовательно!</div><div id="numbers-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; user-select:none;"></div><div class="metrics"><div class="metric"><div class="metric-label">Время</div><div class="metric-value" id="numbers-time">—</div></div><div class="metric"><div class="metric-label">Лучшее</div><div class="metric-value" id="numbers-best">—</div></div></div><div class="controls"><button class="cta" id="numbers-start">Ещё раз</button></div></div></section>
+        </main>
+
+        <footer class="app-footer">
+            <span>© 2025 ReMiks</span>
+            <span style="margin: 0 10px;">·</span>
+            <span id="online-indicator">Онлайн: <strong id="online-count">1</strong></span>
+            <span style="margin: 0 10px;">·</span>
+            <span>Telegram chanel: <strong>ReMikstgk</strong></span>
+        </footer>
+    </div>
+
+    <div id="profile-modal" aria-hidden="true" style="position:fixed; inset:0; display:none; place-items:center; background: rgba(0,0,0,.45);">
+        <div style="width:min(520px, 92%); background: var(--bg-2); border-radius: var(--radius); box-shadow: var(--shadow); padding:20px; display:grid; gap:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0;">Профиль</h3>
+                <button id="profile-close" class="ghost">Закрыть</button>
+            </div>
+            <div id="auth-block" style="display:grid; gap:10px;">
+                <label>
+                    <span>Логин</span>
+                    <input id="auth-login" type="text" placeholder="Введите логин" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:transparent; color:var(--text);">
+                </label>
+                <label>
+                    <span>Пароль</span>
+                    <input id="auth-password" type="password" placeholder="Пароль" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:transparent; color:var(--text);">
+                </label>
+                <div style="display:flex; gap:10px;">
+                    <button class="cta" id="auth-login-btn">Войти</button>
+                    <button class="ghost" id="auth-logout-btn" style="display:none;">Выйти</button>
+                </div>
+                <div style="color:var(--muted); font-size:12px;">Данные сохраняются только в этом браузере (localStorage).</div>
+            </div>
+            <div id="stats-block" style="display:none; gap:10px;">
+                <h4 style="margin:8px 0 0 0;">Статистика</h4>
+                <div class="metrics" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="metric"><div class="metric-label">Светофор (лучшее)</div><div class="metric-value" id="stat-traffic-best">—</div></div>
+                    <div class="metric"><div class="metric-label">Реакция+ (лучшее)</div><div class="metric-value" id="stat-react2-best">—</div></div>
+                    <div class="metric"><div class="metric-label">Внимательность (лучший раунд)</div><div class="metric-value" id="stat-attention-best">—</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <noscript>Для работы приложения нужен JavaScript.</noscript>
+    
+</body>
+</html>
+
+
+
